@@ -1,4 +1,4 @@
-################### ASSIGMENTS: #########################3
+i################### ASSIGMENTS: #########################3
 
 # add
 x = 10
@@ -173,4 +173,87 @@ matrix(c(20, 8, 2, 10, 9, 5), nrow = 2, ncol = 3, byrow = TRUE)
 noquote(unlist(format(.Machine)))
 a = sqrt(2)
 a * a == 2
+
+############################## Factors ##########################################
+
+# Factors is a categorical variable
+# Categorical variable has limited number of different valeus
+
+# Example is person blood type that only can be A AB B or O
+
+# Blood samples type: "B", "AB", "O", "A", "O", "O", "A", "B"
+
+# converting this factors to a R factor
+# Factor in R is an interger vector
+
+blood <- c("B", "AB", "O", "A",  "O", "O", "A", "B")
+blood
+blood_factor <- factor(blood)
+
+# Other way to create vectors
+
+y = sample(letters[1:5], 20, rep = TRUE)
+v = as.factor(y)
+
+# Coarsen levels of factor
+y = sample(letters[1:5], 20, rep = T)
+v = as.factor(y) # here level is a b c d e
+
+xx = list(I = c("a", "e"), II = c("b", "c", "d"))
+levels(v) <- xx # now levels is I and II. All those were "a" and "e" becomes I and the other "b" to "d" becomes II
+
+# Ordered fector
+z = ordered(y)
+class(z)
+
+##################################### LIST ###########
+
+# Are vectors-like but the elements are allowed to have different types
+
+y = list(a = 1, 17, b = 4:5, c = "a")
+names(a) # -> "a" "" "b" "c"
+
+######################################### DATA FRAMES ########
+
+L3 <- LETTERS[1:3]
+char <- sample(L3, 10, replace = TRUE)
+d <- data.frame(x = 1, y = 1:10, char = char)
+
+# the same with automatic column names:
+data.frame(1, 1:10,  sample(L3, 10, replace = TRUE))
+
+##################### Environments
+
+# create environment
+e1 = new.env()
+e1$a = 10 # Creates a variable on environment
+ls(e1) # show environment
+
+###################################### Session
+
+# capabilities and computer properties
+capabilities()
+
+# find out what packages are on the search path
+search()
+
+######### Find more about objects
+
+class(y)
+str(y)
+object.size(y)
+
+# list de first few or last few rows of a matrix
+head(matrix_a)
+tail(matrix_a)
+
+
+
+
+
+
+
+
+
+
 
