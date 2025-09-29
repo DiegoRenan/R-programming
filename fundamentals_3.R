@@ -61,6 +61,11 @@ repeat{
 x = matrix(1:10, nc = 2)
 ifelse(x < 2, x, c(10, 11, 12))
 
+doit <- function(x){
+  x <- sample(x, replace = TRUE)
+  if(length(unique(x)) > 30) mean(x)
+  else stop("too few unique points")
+}
 #switch
 centre = function(x, type) {
   switch(type, mean = mean(x), median = median(x), trimmed = mean(x, trim = 0.1))
@@ -70,5 +75,62 @@ x = rcauchy(10)
 centre(x, "mean")
 centre(x, "median")
 centre(x, "trimmed")
+
+# Exception handling
+options(show.error.messages = FALSE)
+try(log("a"))
+print(.Last.value)
+options(show.error.messages = TRUE)
+
+## alternatively,
+print(try(log("a"), TRUE))
+
+#### TryCatch
+
+foo <- function(x) {
+  if(x < 3)
+    list() + x
+  else {
+    if (x < 10)
+      warning("ouch")
+    else 33
+  }
+}
+
+tryCatch(foo(2), error = function(e) "an error", warning = function(e) "a warning")
+tryCatch(foo(5), error = function(e) "an error", warning = function(e) "a warning")
+tryCatch(foo(29), error = function(e) "an error", warning = function(e) "a warning")
+
+# finally
+# tryCatch has an additional argument named finally, which is an expres-
+# sion to be evaluated before returning and exiting
+
+tryCatch(1, finally = print("Hello"))
+tryCatch(stop(e), finally = print("Hello"))
+
+# handling of signals
+tryCatch(1, interrupt=function(e) print("howdy"))
+
+########## LEXICAL SCOPE
+
+# closure
+
+foo = function(){
+  y = 10
+  function(x) x + y
+}
+
+bar = foo()
+bar(3)
+
+# Likelihoods
+
+# nao entendi
+
+# Function optimization
+# NE
+
+
+###################### GRAPHICS
 
 
