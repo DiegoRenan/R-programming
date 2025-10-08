@@ -93,3 +93,100 @@ africa_obs <- df$Continent == "África"
 africa <- df[africa_obs, ]
 hist(africa$Population, breaks = 10)
 
+
+################# Customizing Plot
+
+temperature <- seq(from = 0, to = 360, by = 20)
+
+
+# constantes de Antoine para Hg
+A <- 7.43155
+B <- 2508.27
+C <- -16.02
+
+fn_pressure <- function (temperature) return(10^(A - B / (C + temperature)))
+
+# cálculo da pressão em mmHg
+# pressure <- fn_pressure(temperature)
+
+# just for example
+pressure <- temperature^2
+
+mercury <- data.frame(temperature, pressure)
+
+par(col = "blue") # set params to all plots through here
+plot(mercury$temperature, mercury$pressure)
+
+plot(mercury$temperature, mercury$pressure,
+     xlab = "Temperature",
+     ylab = "Pressure",
+     main = "T vs P for Mercury",
+     type = "o", # plot type "o" or "l",
+     col = "orange",
+     col.main = "darkgray", # main title color
+     cex.axis = 0.6, # font size of x axis mark
+     lty = 5, # line types
+     pch = 4 # plot simble
+     )
+
+############## plots layout
+set.seed(123)
+sales <- sort(runif(20, min = 100, max = 500))
+ads <- sort(runif(20, min = 5.2, max = 30.3))
+comp <- sort(runif(10, min = 10, max = 50))
+inv <- sort(runif(20, min = 290, max = 700))
+size_dist <- sort(runif(20, min = 1.5, max = 30.5))
+
+shop <- data.frame(sales, ads, comp, inv, size_dist)
+
+# mfrow
+par(mfrow = c(2, 2))
+plot(shop$ads, shop$sales)
+plot(shop$comp, shop$sales)
+plot(shop$inv, shop$sales)
+plot(shop$size_dist, shop$sales)
+
+# mfcol
+par(mfcol = c(2, 2))
+plot(shop$ads, shop$sales)
+plot(shop$comp, shop$sales)
+plot(shop$inv, shop$sales)
+plot(shop$size_dist, shop$sales)
+
+
+par(mfrow = c(1, 1))
+
+# grid layout
+
+grid <- matrix(c(1, 1, 2, 3), nrow = 2, ncol = 2, byrow = TRUE)
+layout(grid)
+plot(shop$ads, shop$sales)
+plot(shop$comp, shop$sales)
+plot(shop$inv, shop$sales)
+plot(shop$size_dist, shop$sales)
+
+# reset the grid
+old_par <- par() # save old par
+layout(1)
+
+################## Stack graphical elements
+plot(shop$ads, shop$sales,
+     pch = 16, col = 2,
+     xlab = "advertisement",
+     ylab = "net sales")
+lm_sales <- lm(shop$sales ~ shop$ads)
+abline(coef(lm_sales), lwd = 2)
+# more functions
+# points
+# segments
+# lines
+# text()
+
+# ordering when not ordered
+ranks <- order(shop$ads)
+plot(shop$ads, shop$sales,
+     pch = 16, col = 2,
+     xlab = "advertisement",
+     ylab = "net sales")
+abline(coef(lm_sales), lwd = 2)
+lines(shop$ads[ranks], shop$sales[ranks])
